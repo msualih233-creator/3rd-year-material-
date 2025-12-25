@@ -1,0 +1,50 @@
+<project name="StudentProject" default="jar" basedir=".">
+
+    <property name="src.dir" value="." />
+    <property name="build.dir" value="build" />
+    <property name="dist.dir" value="dist" />
+
+    <property name="main.class" value="StudentManagementSystem" />
+
+    <target name="clean">
+        <delete dir="${build.dir}" />
+        <delete dir="${dist.dir}" />
+        <echo>Cleaned build and dist folders.</echo>
+    </target>
+
+    <target name="prepare">
+        <mkdir dir="${build.dir}" />
+        <mkdir dir="${dist.dir}" />
+    </target>
+
+    <target name="compile" depends="prepare">
+        <javac srcdir="${src.dir}" destdir="${build.dir}">
+            <classpath>
+                <pathelement path="junit-4.13.2 (1).jar" />
+                <pathelement path="hamcrest-core-1.3.jar" />
+            </classpath>
+        </javac>
+        <echo>Main code compiled successfully.</echo>
+    </target>
+
+    <target name="test" depends="compile">
+        <junit printsummary="yes" haltonfailure="no">
+            <classpath>
+                <pathelement path="${build.dir}" />
+                <pathelement path="junit-4.13.2 (1).jar" />
+                <pathelement path="hamcrest-core-1.3.jar" />
+            </classpath>
+            <test name="AllTests" />
+        </junit>
+    </target>
+
+    <target name="jar" depends="test">
+        <jar destfile="${dist.dir}/StudentManagementSystem.jar" basedir="${build.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}" />
+            </manifest>
+        </jar>
+        <echo>JAR file created successfully.</echo>
+    </target>
+
+</project>
